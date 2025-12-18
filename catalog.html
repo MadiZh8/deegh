@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="kz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Акциялар - SportPro</title>
+    <style>
+        /* Копировать все стили из main.html сюда */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; background: #f5f5f5; color: #333; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        header {
+            background: #003366;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        .logo { font-size: 36px; font-weight: bold; color: #ff6600; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            position: relative;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: #ff6600; }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: #ff6600;
+            bottom: -8px;
+            left: 0;
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .actions {
+            margin-top: 100px;
+            padding: 80px 0;
+        }
+        .section-title { text-align: center; font-size: 42px; color: #003366; margin-bottom: 50px; }
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        .action-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .action-card img { width: 100%; height: 200px; object-fit: cover; }
+        .action-card h3 { padding: 20px; color: #ff6600; }
+        .action-card p { padding: 0 20px 20px; }
+        .action-card button {
+            background: #ff6600;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 20px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #003366;
+            color: white;
+            padding: 80px 0 40px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .footer-column h3 { margin-bottom: 20px; color: #ff6600; }
+        .footer-links a { color: #b3e0ff; text-decoration: none; display: block; margin: 12px 0; transition: 0.3s; }
+        .footer-links a:hover { color: white; padding-left: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">SportPro</div>
+            <ul class="nav-links">
+                <li><a href="main.html">Басты бет</a></li>
+                <li><a href="catalog.html">Тауарлар</a></li>
+                <li><a href="main.html#gallery">Акциялар</a></li>
+                <li><a href="contact.html">Байланыс</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="actions container">
+        <h2 class="section-title">Ағымдағы акциялар</h2>
+        <div class="actions-grid">
+            <div class="action-card">
+                <img src="data:image/jpeg;base64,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" alt="Акция 1">
+                <h3>Жаңа жылдық жеңілдіктер</h3>
+                <p>Барлық кроссовкаларға -30%</p>
+                <button>Толығырақ</button>
+            </div>
+            <div class="action-card">
+                <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600" alt="Акция 2">
+                <h3>2+1 = тегін</h3>
+                <p>Футболкаларға арнайы ұсыныс</p>
+                <button>Толығырақ</button>
+            </div>
+            <div class="action-card">
+                <img src="data:image/jpeg;base64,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   " alt="Акция 3">
+                <h3>Жеткізу тегін</h3>
+                <p>50 000 тг-дан жоғары тапсырысқа</p>
+                <button>Толығырақ</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h3>SportPro</h3>
+                <p>Спорт тауарларының ең жақсы таңдауы</p>
+            </div>
+            <div class="footer-column footer-links">
+                <h3>Навигация</h3>
+                <a href="main.html">Басты бет</a>
+                <a href="catalog.html">Тауарлар</a>
+                <a href="main.html#gallery">Акциялар</a>
+                <a href="contact.html">Байланыс</a>
+            </div>
+            <div class="footer-column">
+                <h3>Байланыс</h3>
+                <p>Алматы, Абай даңғылы, 100</p>
+                <p>email: info@sportpro.kz</p>
+                <p>Тел: +7 (727) 333-44-55</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
